@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Try-On</title>
+  <link rel="stylesheet" href="./src/style.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div id="app">
+    <header>
+      <h1>Virtual <span class="accent">Try-On</span></h1>
+      <p>Experience the perfect fit instantly.</p>
+    </header>
+
+    <main>
+      <div class="workspace">
+        <div class="preview-container" id="previewContainer">
+          <div class="placeholder">
+            <div class="placeholder-icon">👕</div>
+            <p>Upload a photo or use webcam to start</p>
+          </div>
+          <canvas id="outputCanvas"></canvas>
+          <video id="webcamVideo" autoplay playsinline style="display: none;"></video>
+
+          <button id="downloadBtn" class="btn-download hidden" disabled title="Download Image">
+            <span class="icon">⬇️</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <button id="webcamBtn" class="btn primary">
+          <span class="icon">📸</span> Use Webcam
+        </button>
+        <div class="divider-vertical"></div>
+        <label for="fileUpload" class="btn secondary">
+          <span class="icon">📤</span> Upload Image
+          <input type="file" id="fileUpload" accept="image/*" hidden />
+        </label>
+      </div>
+
+      <div id="adjustmentsPanel" class="adjustments-panel hidden">
+        <h3>Adjust T-Shirt</h3>
+        <div class="adjustment-group">
+          <label for="scaleSlider">
+            <span>Size</span>
+            <span class="value-display" id="scaleValue">100%</span>
+          </label>
+          <input type="range" id="scaleSlider" min="50" max="200" value="100" step="1">
+        </div>
+        <div class="adjustment-group">
+          <label for="verticalSlider">
+            <span>Vertical Position</span>
+            <span class="value-display" id="verticalValue">0</span>
+          </label>
+          <input type="range" id="verticalSlider" min="-100" max="100" value="0" step="1">
+        </div>
+        <div class="adjustment-group">
+          <label for="horizontalSlider">
+            <span>Horizontal Position</span>
+            <span class="value-display" id="horizontalValue">0</span>
+          </label>
+          <input type="range" id="horizontalSlider" min="-100" max="100" value="0" step="1">
+        </div>
+      </div>
+
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Fitting your outfit...</p>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>
